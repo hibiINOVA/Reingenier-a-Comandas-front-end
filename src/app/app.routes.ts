@@ -10,6 +10,10 @@ import { OrdersViewComponent } from './private/orders-view/orders-view.component
 import { DashAdminComponent } from './private/dash-admin/dash-admin.component';
 import { UserViewComponent } from './private/user-view/user-view.component';
 import { UserComponent } from './private/user/user.component';
+import { SignUpComponent } from './public/auth/sign-up/sign-up.component';
+import { OrdersViewClienteComponent } from './private/orders-view-cliente/orders-view-cliente.component';
+import { UserClienteComponent } from './private/user cliente/user cliente.component';
+import { FavoritosComponent } from './private/Favoritos/Favoritos.component';
 export const routes: Routes = [
   {
     path: 'auth/sign-in',
@@ -19,6 +23,10 @@ export const routes: Routes = [
     path: '',
     redirectTo: 'auth/sign-in',
     pathMatch: 'prefix',
+  },
+  {
+    path: 'auth/sign-up',
+    component: SignUpComponent,
   },
   {
     path: 'private',
@@ -33,12 +41,28 @@ export const routes: Routes = [
         component: MenuComponent,
       },
       {
+        path: 'menu/:idCliente',
+        component: MenuComponent,
+      },
+      {
+        path: 'favoritos/:idCliente',
+        component: FavoritosComponent,
+      },
+      {
         path: 'order-view',
         component: OrderViewComponent,
       },
       {
         path: 'orders-view',
         component: OrdersViewComponent,
+      },
+      {
+        path: 'order-view-cliente/:idCliente',
+        component: OrderViewComponent,
+      },
+      {
+        path: 'orders-view-cliente/:idCliente',
+        component: OrdersViewClienteComponent,
       },
       {
         path: 'dash-admin',
@@ -55,6 +79,10 @@ export const routes: Routes = [
       {
         path: 'user-edit/:id',
         component: UserComponent,
+      },
+      {
+        path: 'user-cliente-edit/:id',
+        component: UserClienteComponent,
       },
     ],
   },

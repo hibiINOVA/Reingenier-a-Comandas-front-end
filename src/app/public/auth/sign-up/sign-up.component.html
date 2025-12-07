@@ -1,1 +1,22 @@
-<p>sign-up works!</p>
+<div class="signup-wrapper">
+  <div class="signup-container">
+    <h1>Crea tu cuenta</h1>
+    <form [formGroup]="form" (ngSubmit)="registrar()">
+      <div class="field">
+        <label>Nombre</label>
+        <input formControlName="name" type="text" placeholder="Escribe tu nombre">
+      </div>
+      <div class="field">
+        <label>Contraseña</label>
+        <input formControlName="password" type="password" placeholder="Mínimo 4 caracteres">
+      </div>
+      <div class="field">
+        <label>Teléfono</label>
+        <input formControlName="phone" type="tel" placeholder="10 dígitos">
+      </div>
+      <button class="btn-primary" type="submit" [disabled]="loading">
+        {{ loading ? 'Guardando...' : 'Registrarse' }}
+      </button>
+    </form>
+  </div>
+</div>

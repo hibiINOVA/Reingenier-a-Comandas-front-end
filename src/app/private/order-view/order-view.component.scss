@@ -1,90 +1,414 @@
-.order-container{
-    padding: 2% 10%;
-    h2{
-        font-weight: 600;
-    }
-    h1{
-        font-weight: 700;
-    }
-    h3,h5{
-        font-weight: 500;
-    }
-    h4,h5,h2,h3{
-        margin: 0 !important;
-    }
-    .product-container{
-        display: flex;
-        justify-content: space-between;
-    }
-    .extras-container, .exception-container{
-        display: flex;
-        justify-content: space-between;
-        padding-left: 2%;
-        background-color: white;
-        border-radius: 8px;
-        padding: 4px;
-    }
-    .products-order{
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        .product{
-            background-color: #f1f5f9;
-            padding: 8px;
-            border-radius: 16px; 
-            display: flex;
-            flex-direction: column;
-            gap: 8px;     
-        }    
-    }
-    .comments{
-        padding-left: 2%;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-    }
-    .total-container{
-        display: flex;
-        flex-direction: column;
-        place-self: end;
-        padding-bottom: 2%;
-        .subtotal, .total-extras, .total-order{
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 320px;
-            width: 100%;
-            min-width: 292px;
-            gap: 16px;
-        }
-    }
-    &.float-container{
-        position: relative;
-        height: calc(100vh - 64px);
-        overflow-y: scroll;
-    }
-    .float{
-        position: sticky;
-        bottom: 16px;
-        right: 16px;
-        display: flex;
-        justify-content: flex-end;
-    }
-    .order-type-container, .buttons{
-        display: flex;
-        justify-content: space-between;
-        gap: 16px;
-        align-items: center;
-    }
-    ::ng-deep {
-        .invalid:not(:has(.mat-mdc-radio-checked)){
-        .mdc-label{
-            color: #f44336;
-        }
-        .mdc-radio__outer-circle{
-            border-color: #f44336 !important;
-        }
-    }
+// Paleta de colores - Consistente con el tema
+$bg-primary: #0f1419;
+$bg-secondary: #1a1f2e;
+$bg-card: rgba(#1a1f2e, 0.8);
+$text-primary: #e4e6eb;
+$text-secondary: #9ca3af;
+$accent: #60a5fa;
+$accent-hover: #3b82f6;
+$border: #2d3748;
+$input-bg: rgba(#0f1419, 0.6);
+$error: #ef4444;
+$product-bg: rgba(#2d3748, 0.4);
+$extra-bg: rgba(#1a1f2e, 0.6);
+
+.order-container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  h1 {
+    font-weight: 700;
+    font-size: 28px;
+    color: $text-primary;
+    margin: 0 0 24px 0 !important;
+  }
+
+  h2 {
+    font-weight: 600;
+    font-size: 18px;
+    color: $text-primary;
+    margin: 0 !important;
+  }
+
+  h3 {
+    font-weight: 500;
+    font-size: 16px;
+    color: $text-primary;
+    margin: 0 0 8px 0 !important;
+  }
+
+  h4 {
+    font-weight: 500;
+    font-size: 15px;
+    color: $text-primary;
+    margin: 0 !important;
+  }
+
+  h5 {
+    font-weight: 500;
+    font-size: 14px;
+    color: $text-secondary;
+    margin: 0 !important;
+  }
+
+  &.float-container {
+    position: relative;
+    height: calc(100vh - 72px);
+    overflow-y: auto;
+    padding-bottom: 80px;
+
+    // Custom scrollbar
+    &::-webkit-scrollbar {
+      width: 8px;
     }
 
+    &::-webkit-scrollbar-track {
+      background: rgba($border, 0.2);
+      border-radius: 4px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: rgba($accent, 0.5);
+      border-radius: 4px;
+
+      &:hover {
+        background: rgba($accent, 0.7);
+      }
+    }
+  }
+
+  .buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+
+  .product-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .products-order {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 24px;
+
+    .product {
+      background-color: $product-bg;
+      backdrop-filter: blur(10px);
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid $border;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: all 0.2s ease;
+
+      &:hover {
+        border-color: lighten($border, 10%);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+      }
+    }
+  }
+
+  .order-type-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+
+    button {
+      background: transparent;
+      border: none;
+      color: $error;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &:hover {
+        background-color: rgba($error, 0.15);
+      }
+
+      mat-icon {
+        font-size: 20px;
+        width: 20px;
+        height: 20px;
+      }
+    }
+  }
+
+  .comments {
+    padding-left: 2%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .extras-container,
+  .exception-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: $extra-bg;
+    border-radius: 8px;
+    padding: 8px 12px;
+    border: 1px solid rgba($border, 0.5);
+  }
+
+  .exception-container {
+    background-color: rgba($error, 0.1);
+    border-color: rgba($error, 0.3);
+
+    h4 {
+      color: lighten($error, 20%);
+    }
+  }
+
+  .total-container {
+    display: flex;
+    flex-direction: column;
+    place-self: end;
+    padding: 16px;
+    background-color: $product-bg;
+    border-radius: 12px;
+    border: 1px solid $border;
+    margin-bottom: 16px;
+
+    .subtotal,
+    .total-extras,
+    .total-order {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 320px;
+      width: 100%;
+      min-width: 280px;
+      gap: 16px;
+      padding: 8px 0;
+    }
+
+    .total-order {
+      border-top: 2px solid $border;
+      padding-top: 12px;
+      margin-top: 8px;
+
+      h3 {
+        color: $accent;
+        font-size: 18px;
+        font-weight: 600;
+      }
+    }
+  }
+
+  .float {
+    position: sticky;
+    bottom: 16px;
+    right: 0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 16px;
+    background: linear-gradient(to top, $bg-primary 60%, transparent);
+    border-radius: 12px;
+    z-index: 10;
+  }
+}
+
+// Estilos de Material
+::ng-deep {
+  // Form field
+  .mat-mdc-form-field {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .mat-mdc-text-field-wrapper {
+    background-color: transparent !important;
+  }
+
+  .mat-mdc-form-field-infix {
+    background: $input-bg !important;
+    padding: 12px 14px !important;
+    border-radius: 8px;
+  }
+
+  .mdc-text-field--outlined {
+    background-color: $input-bg !important;
+  }
+
+  .mdc-text-field--outlined .mdc-notched-outline__leading,
+  .mdc-text-field--outlined .mdc-notched-outline__notch,
+  .mdc-text-field--outlined .mdc-notched-outline__trailing {
+    border-color: $border !important;
+  }
+
+  .mat-mdc-form-field.mat-focused {
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+      border-color: $accent !important;
+      border-width: 2px !important;
+    }
+  }
+
+  .mat-mdc-input-element {
+    color: $text-primary !important;
+    background-color: transparent !important;
+  }
+
+  .mat-mdc-form-field-label,
+  .mat-mdc-floating-label {
+    color: $text-secondary !important;
+  }
+
+  .mat-mdc-form-field.mat-focused .mat-mdc-floating-label {
+    color: $accent !important;
+  }
+
+  // Radio buttons
+  .mat-mdc-radio-group {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .mat-mdc-radio-button {
+    color: $text-primary !important;
+
+    .mdc-radio__outer-circle {
+      border-color: $border !important;
+    }
+
+    .mdc-radio__inner-circle {
+      border-color: $accent !important;
+    }
+
+    &.mat-mdc-radio-checked {
+      .mdc-radio__outer-circle {
+        border-color: $accent !important;
+      }
+    }
+
+    .mdc-label {
+      color: $text-primary !important;
+      font-size: 14px;
+    }
+  }
+
+  // Validación de radio buttons
+  .invalid:not(:has(.mat-mdc-radio-checked)) {
+    .mdc-label {
+      color: $error !important;
+    }
+
+    .mdc-radio__outer-circle {
+      border-color: $error !important;
+    }
+  }
+
+  // Autocomplete
+  input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px $input-bg inset !important;
+    -webkit-text-fill-color: $text-primary !important;
+  }
+}
+
+// Botones
+.button-primary,
+.button-secundary {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.button-primary {
+  background-color: $accent;
+  color: #ffffff;
+  box-shadow: 0 4px 6px rgba($accent, 0.3);
+
+  &:hover {
+    background-color: $accent-hover;
+    box-shadow: 0 6px 8px rgba($accent, 0.4);
+  }
+}
+
+.button-secundary {
+  background-color: transparent;
+  color: $text-primary;
+  border: 1px solid $border;
+
+  &:hover {
+    background-color: rgba($border, 0.3);
+    border-color: $text-secondary;
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .order-container {
+    padding: 16px;
+
+    .buttons {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .product-container {
+      flex-direction: column;
+    }
+
+    .order-type-container {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .total-container {
+      .subtotal,
+      .total-extras,
+      .total-order {
+        min-width: 100%;
+      }
+    }
+
+    .float {
+      flex-direction: column;
+      gap: 8px;
+
+      button {
+        width: 100%;
+      }
+    }
+  }
+
+  ::ng-deep {
+    .mat-mdc-form-field {
+      max-width: 100%;
+    }
+
+    .mat-mdc-radio-group {
+      flex-direction: column;
+    }
+  }
 }

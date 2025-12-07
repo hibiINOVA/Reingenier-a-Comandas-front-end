@@ -14,7 +14,7 @@ import {
 import { MatInputModule } from '@angular/material/input';
 import { ContentObserver } from '@angular/cdk/observers';
 import { ProviderService } from '../../services/provider.service';
-import { Router, RouterLink, RouterModule } from '@angular/router';
+import { Router, RouterLink, RouterModule, ActivatedRoute, Params } from '@angular/router';
 import { WebSocketsService } from '../../services/web-sockets.service';
 import {MatSnackBar} from '@angular/material/snack-bar';
 import { LocalstorageService } from '../../services/localstorage.service';
@@ -44,10 +44,37 @@ public _order: OrderService = inject(OrderService);
 private _wsService: WebSocketsService = inject(WebSocketsService);
 private _snackBar: MatSnackBar = inject(MatSnackBar);
 private _localStorage: LocalstorageService = inject(LocalstorageService);
+private _activatedRoute: ActivatedRoute = inject(ActivatedRoute);
+
+idCliente: string = '';
+userData: any = null;
 
 async ngOnInit() {
+  this._activatedRoute.params.subscribe(async (params: Params) => {
 
+    this.idCliente = params['idCliente'];
+
+    if (this.idCliente) {
+      try {
+        this.userData = await this._provider.request(
+          'GET',
+          `user/getById/${this.idCliente}`
+        );
+
+        console.log('Datos del cliente obtenidos:', this.userData);
+
+        // --- AQUÍ SE RELLENA EL CAMPO CLIENT ---
+        this._order.formOrder.patchValue({
+          client: this.userData.name
+        });
+
+      } catch (error) {
+        console.error('Error al obtener los datos del cliente:', error);
+      }
+    }
+  });
 }
+
 
 filterExtras(item: any, type: 0 | 1) {
   return item.not_ingredient.filter(
@@ -58,7 +85,8 @@ filterExtras(item: any, type: 0 | 1) {
 totalProducts() {
   return this.eachProduct()
     .value.map((product: any) => product.unit_price)
-    .reduce((previous: number, current: number) => previous + current, 0);
+    // CORRECCIÓN: Usamos parseFloat para asegurar que sumamos números
+    .reduce((previous: number, current: any) => previous + parseFloat(current), 0);
 }
 
 totalExtras() {
@@ -66,14 +94,16 @@ totalExtras() {
     .value.map((product: any) =>
       product.not_ingredient
         .map((ingredient: any) => ingredient.price)
-        .reduce((previous: number, current: number) => previous + current, 0)
+        // CORRECCIÓN: Aquí también parseamos a flotante
+        .reduce((previous: number, current: any) => previous + parseFloat(current), 0)
     )
     .reduce((previous: number, current: number) => previous + current, 0);
 }
 
 totalOrder() {
-  this._order.formOrder.controls['total'].patchValue(this.totalProducts() + this.totalExtras());
-  return this.totalProducts() + this.totalExtras();
+  const total = this.totalProducts() + this.totalExtras();
+  this._order.formOrder.controls['total'].patchValue(total);
+  return total;
 }
 
 radioForm() {
@@ -108,8 +138,11 @@ async placeOrder() {
     
       this._snackBar.open("Orden realizada", "", { duration: 3000, verticalPosition: 'top' });
       
-    
-      this._router.navigate(['private/orders-view']);
+      if (this.idCliente) {
+        this._router.navigate(['private/orders-view-cliente', this.idCliente]);
+      } else {
+        this._router.navigate(['private/orders-view']);
+      }
       
     
       this._order.formOrder.reset();

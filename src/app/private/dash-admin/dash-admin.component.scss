@@ -1,0 +1,170 @@
+// Paleta de colores - Tema Oscuro
+$bg-primary: #0a0e14;
+$bg-secondary: #151a24;
+$bg-card: #1a1f2e;
+$text-primary: #e4e6eb;
+$text-secondary: #9ca3af;
+$accent: #60a5fa;
+$accent-hover: #3b82f6;
+$border: #2d3748;
+
+:host {
+    display: block;
+    padding: 24px;
+    background: $bg-primary;
+    min-height: 100vh;
+}
+
+// Estilos de Material Card
+::ng-deep {
+    .mat-mdc-card {
+        background: $bg-card !important;
+        color: $text-primary !important;
+        border: 1px solid $border !important;
+        border-radius: 12px !important;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3) !important;
+        margin-bottom: 32px;
+        padding: 20px !important;
+    }
+
+    .mat-mdc-card-header {
+        padding: 12px 0 !important;
+        margin: 0 !important;
+        border-bottom: 1px solid rgba($border, 0.5);
+
+        &:last-child {
+            border-bottom: none;
+        }
+
+        + .mat-mdc-card-header {
+            margin-top: 16px !important;
+            padding-top: 16px !important;
+            border-top: 1px solid rgba($border, 0.5);
+            border-bottom: none;
+        }
+    }
+
+    .mat-mdc-card-title {
+        color: lighten($text-secondary, 15%) !important;
+        font-size: 14px !important;
+        font-weight: 500 !important;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin: 0 0 8px 0 !important;
+    }
+
+    .mat-mdc-card-subtitle {
+        color: $text-primary !important;
+        font-size: 28px !important;
+        font-weight: 700 !important;
+        margin: 0 !important;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+}
+
+// Títulos de secciones
+h2 {
+    color: $text-primary;
+    font-size: 24px;
+    font-weight: 700;
+    margin: 32px 0 20px 0;
+    padding-bottom: 12px;
+    border-bottom: 2px solid rgba($accent, 0.3);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+
+    &:first-of-type {
+        margin-top: 0;
+    }
+}
+
+// Contenedor de gráficas
+canvas {
+    max-height: 400px;
+    margin-bottom: 32px;
+    background: $bg-card;
+    border: 1px solid $border;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+// Layout responsive para las cards de estadísticas
+mat-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+
+    mat-card-header {
+        display: block;
+    }
+}
+
+// Estilos adicionales para mejorar la presentación
+::ng-deep {
+    // Forzar fondo oscuro en tooltips de las gráficas si es posible
+    .chartjs-tooltip {
+        background: rgba($bg-card, 0.95) !important;
+        color: $text-primary !important;
+        border: 1px solid $border !important;
+        border-radius: 8px !important;
+    }
+}
+
+// Responsive
+@media (max-width: 768px) {
+    :host {
+        padding: 16px;
+    }
+
+    h2 {
+        font-size: 20px;
+        margin: 24px 0 16px 0;
+    }
+
+    canvas {
+        max-height: 300px;
+        padding: 16px;
+        margin-bottom: 24px;
+    }
+
+    ::ng-deep {
+        .mat-mdc-card {
+            padding: 16px !important;
+            margin-bottom: 24px;
+        }
+
+        .mat-mdc-card-subtitle {
+            font-size: 24px !important;
+        }
+    }
+}
+
+@media (min-width: 769px) {
+    // Layout de dos columnas para las cards de estadísticas en desktop
+    mat-card {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+
+        mat-card-header {
+            border: 1px solid rgba($border, 0.5);
+            border-radius: 8px;
+            padding: 16px !important;
+            margin: 0 !important;
+            background: rgba($bg-secondary, 0.5);
+            transition: all 0.2s ease;
+
+            &:hover {
+                background: rgba($bg-secondary, 0.8);
+                border-color: rgba($accent, 0.5);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            }
+
+            + mat-card-header {
+                border-top: 1px solid rgba($border, 0.5);
+                margin-top: 0 !important;
+                padding-top: 16px !important;
+            }
+        }
+    }
+}

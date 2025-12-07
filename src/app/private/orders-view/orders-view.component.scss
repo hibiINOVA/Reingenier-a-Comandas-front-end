@@ -1,23 +1,258 @@
-/* table {
-    width: 100%;
-  } */
-.table-container{
-    padding: 2% 10%;
-    .button-primary{
-        margin: auto;
+// Paleta de colores - Consistente con el tema
+$bg-primary: #0f1419;
+$bg-secondary: #1a1f2e;
+$bg-card: rgba(#1a1f2e, 0.8);
+$text-primary: #e4e6eb;
+$text-secondary: #9ca3af;
+$accent: #60a5fa;
+$accent-hover: #3b82f6;
+$border: #2d3748;
+$success: #10b981;
+$warning: #f59e0b;
+$danger: #ef4444;
+
+:host {
+  display: block;
+  padding: 24px;
+  min-height: calc(100vh - 72px);
 }
+
+.table-container {
+  max-width: 1400px;
+  margin: 0 auto;
 }
-.order-container{
+
+.order-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+
+  .order {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    .order{
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        text-align: end;
-        h4{
-            font-weight: 500;
-        }
+    align-items: flex-end;
+    text-align: end;
+    background: $bg-card;
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid $border;
+
+    h4 {
+      font-weight: 500;
+      color: $text-primary;
+      margin: 0;
     }
+  }
+}
+
+// Estilos de las tabs
+::ng-deep {
+  .mat-mdc-tab-group {
+    background: transparent;
+  }
+
+  // Header de las tabs
+  .mat-mdc-tab-header {
+    background-color: $bg-card;
+    backdrop-filter: blur(10px);
+    border: 1px solid $border;
+    border-radius: 12px 12px 0 0;
+    margin-bottom: 0;
+  }
+
+  .mat-mdc-tab-labels {
+    background: transparent;
+  }
+
+  // Tabs individuales
+  .mat-mdc-tab {
+    color: $text-secondary !important;
+    opacity: 1 !important;
+    min-width: 120px;
+
+    &.mdc-tab--active {
+      color: $accent !important;
+
+      .mdc-tab__text-label {
+        font-weight: 600;
+      }
+    }
+
+    &:hover:not(.mdc-tab--active) {
+      color: lighten($text-secondary, 15%) !important;
+      background-color: rgba($border, 0.2);
+    }
+  }
+
+  .mat-mdc-tab-label-content,
+  .mdc-tab__text-label {
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+  }
+
+  // Indicador activo (línea azul debajo de la tab)
+  .mat-mdc-tab-indicator {
+    .mdc-tab-indicator__content--underline {
+      background-color: $accent !important;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+    }
+  }
+
+  // Contenido de las tabs
+  .mat-mdc-tab-body-wrapper {
+    background-color: $bg-card;
+    backdrop-filter: blur(10px);
+    border: 1px solid $border;
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+  }
+
+  .mat-mdc-tab-body-content {
+    padding: 24px;
+    overflow-x: auto;
+  }
+
+  // Sección dentro del tab
+  section {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  // Tabla
+  .mat-mdc-table {
+    width: 100%;
+    background-color: transparent !important;
+    min-width: 800px;
+  }
+
+  tbody {
+    background-color: transparent !important;
+  }
+
+  .mat-mdc-header-row {
+    background-color: rgba($bg-primary, 0.6) !important;
+  }
+
+  .mat-mdc-header-cell {
+    color: $text-primary !important;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border-bottom: 1px solid $border;
+    padding: 16px 12px !important;
+  }
+
+  .mat-mdc-row {
+    background-color: transparent !important;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: rgba($border, 0.3) !important;
+    }
+  }
+
+  .mat-mdc-cell {
+    color: $text-primary !important;
+    font-size: 14px;
+    border-bottom: 1px solid rgba($border, 0.5);
+    padding: 16px 12px !important;
+  }
+
+  // Sin datos
+  .mat-mdc-no-data-row {
+    td {
+      padding: 48px !important;
+      text-align: center;
+      color: $text-secondary;
+      font-size: 15px;
+    }
+  }
+}
+
+// Botones dentro de la tabla
+.button-primary,
+.button-secundary {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-right: 8px;
+  white-space: nowrap;
+
+  &:last-child {
+    margin-right: 0;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.button-primary {
+  background-color: $accent;
+  color: #ffffff;
+  box-shadow: 0 2px 4px rgba($accent, 0.3);
+
+  &:hover {
+    background-color: $accent-hover;
+    box-shadow: 0 4px 6px rgba($accent, 0.4);
+  }
+}
+
+.button-secundary {
+  background-color: transparent;
+  color: $danger;
+  border: 1px solid $danger;
+
+  &:hover {
+    background-color: rgba($danger, 0.1);
+    border-color: lighten($danger, 10%);
+  }
+}
+
+// Responsive
+@media (max-width: 1024px) {
+  :host {
+    padding: 16px;
+  }
+
+  .table-container {
+    margin: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  ::ng-deep {
+    .mat-mdc-tab {
+      min-width: 80px;
+      padding: 0 12px;
+    }
+
+    .mat-mdc-tab-label-content,
+    .mdc-tab__text-label {
+      font-size: 13px;
+    }
+
+    .mat-mdc-tab-body-content {
+      padding: 16px;
+    }
+  }
+
+  .button-primary,
+  .button-secundary {
+    font-size: 12px;
+    padding: 6px 12px;
+    display: block;
+    width: 100%;
+    margin-bottom: 8px;
+    margin-right: 0;
+  }
 }

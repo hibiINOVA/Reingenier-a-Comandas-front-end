@@ -1,25 +1,192 @@
+// Paleta de colores - Modo Oscuro Elegante
+$bg-primary: #0f1419;
+$bg-secondary: #1a1f2e;
+$text-primary: #e4e6eb;
+$text-secondary: #9ca3af;
+$accent: #60a5fa;
+$accent-hover: #3b82f6;
+$border: #2d3748;
+$error: #ef4444;
+
 section {
-    display: flex;
-    flex-direction: column;
-    gap: 48px;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-.form {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    max-width: 384px;
-    justify-content: center;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, $bg-primary 0%, $bg-secondary 100%);
+  padding: 24px;
 }
+
 img {
-    width: 100%;
-    max-width: 256px;
+  width: 180px;
+  height: auto;
+  opacity: 0.9;
+  transition: opacity 0.3s ease;
+  
+  &:hover {
+    opacity: 1;
+  }
 }
-.button-secundary{
-    margin-top: 16px;
-    width: 100%;
-    max-width: 384px;
-    text-align: center;
+
+.form-container {
+  // Ajuste de opacidad y blur
+  background-color: rgba($bg-secondary, 0.9); 
+  backdrop-filter: blur(10px);
+  border: 1px solid $border;
+  border-radius: 16px;
+  padding: 40px 32px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
 }
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+// Estilos de Angular Material (MDC)
+// RECOMENDACIÓN: Mover este bloque completo a 'styles.scss' global para evitar problemas de ::ng-deep.
+::ng-deep {
+  .mat-mdc-form-field {
+    width: 100%;
+    margin-bottom: 0 !important;
+    
+    // 🔥 ANULACIÓN CRÍTICA: Elimina la variable de color de fondo del input
+    // Esto es lo que realmente elimina el color blanco del campo de texto.
+    --mdc-filled-text-field-container-color: transparent !important;
+  }
+
+  // 1. Oculta el fondo del wrapper de Material
+  .mat-mdc-text-field-wrapper {
+    background-color: transparent !important; 
+    border-radius: 8px;
+    padding: 0 !important;
+  }
+
+  .mat-mdc-form-field-focus-overlay {
+    background-color: transparent;
+  }
+
+  // 2. Oculta el contorno (outline) predeterminado
+  .mdc-text-field--outlined .mdc-notched-outline__leading,
+  .mdc-text-field--outlined .mdc-notched-outline__notch,
+  .mdc-text-field--outlined .mdc-notched-outline__trailing {
+    border-color: transparent !important;
+  }
+
+  // 3. Aplica un fondo oscuro y sutil al INPUT real para distinguirlo del form-container
+  .mdc-text-field .mdc-text-field__input {
+    background-color: rgba($bg-primary, 0.5) !important; // Fondo sutil y oscuro
+    color: $text-primary !important;
+    caret-color: $accent !important;
+    border-radius: 8px !important;
+    height: 3.5rem !important;
+    padding: 0 16px 0 48px !important; // Ajuste para el icono
+  }
+
+  // 4. Ajusta la posición del icono
+  .mat-icon {
+    color: $text-secondary;
+    z-index: 10;
+    margin-left: 12px;
+  }
+  
+  // 5. Ajusta el label (etiqueta)
+  .mat-mdc-form-field-label,
+  .mat-mdc-floating-label {
+    color: $text-secondary !important;
+  }
+
+  .mat-mdc-form-field-label {
+    transform: translateY(-50%) scale(0.75) !important; 
+    left: 48px !important; 
+  }
+  
+  // 6. Estilos al enfocar (focus)
+  .mat-mdc-form-field.mat-focused {
+    // Borde de color de acento al contenedor principal
+    .mat-mdc-text-field-wrapper {
+      border: 1px solid $accent !important;
+      box-shadow: 0 0 0 1px $accent;
+    }
+
+    // Color del icono y label de acento al enfocar
+    .mat-icon {
+        color: $accent;
+    }
+    
+    .mat-mdc-floating-label {
+      color: $accent !important;
+    }
+    
+    // El input se oscurece un poco más al enfocar
+    .mdc-text-field .mdc-text-field__input {
+        background-color: rgba($bg-primary, 0.7) !important;
+    }
+  }
+
+  .mat-mdc-form-field-error {
+    color: $error;
+  }
+
+}
+
+.button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.button-primary,
+.button-secondary {
+  width: 100%;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.button-primary {
+  background-color: $accent;
+  color: #ffffff;
+  box-shadow: 0 4px 6px -1px rgba($accent, 0.3);
+
+  &:hover {
+    background-color: $accent-hover;
+    box-shadow: 0 6px 8px -1px rgba($accent, 0.4);
+  }
+
+  &:focus {
+    outline: 2px solid $accent;
+    outline-offset: 2px;
+  }
+}
+
+.button-secondary {
+  background-color: transparent;
+  color: $text-primary;
+  border: 1px solid $border;
+
+  &:hover {
+    background-color: rgba($border, 0.3);
+    border-color: $text-secondary;
+  }
+
+  &:focus {
+    outline: 2px solid $border;
+    outline-offset: 2px;
+  }
 }

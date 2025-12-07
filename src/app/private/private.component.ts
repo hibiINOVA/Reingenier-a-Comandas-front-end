@@ -18,12 +18,17 @@ export class PrivateComponent {
   private _localstorage: LocalstorageService = inject(LocalstorageService);
   private _router: Router = inject(Router);
   user: string = '';
+  userId: string = '';
   rol: number = 0;
 
   ngOnInit(){
 
     this.user = this._localstorage.getItem('user').name;
+    this.userId = this._localstorage.getItem('user').idusers;
+    console.log('Valor del USERID:', this.userId);
     this.rol = this._localstorage.getItem('user').rol;
+      console.log('Valor del ROL:', this.rol);
+        console.log('Tipo de dato:', typeof this.rol);
   }
   logOut(){
 

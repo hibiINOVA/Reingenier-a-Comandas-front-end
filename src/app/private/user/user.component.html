@@ -4,11 +4,13 @@
         <input type="text" matInput formControlName="name">
         <mat-error>Campo requerido</mat-error>
     </mat-form-field>
-    <mat-form-field>
-        <mat-label>Contraseña</mat-label>
-        <input type="password" matInput formControlName="password">
-        <mat-error>Campo requerido</mat-error>
-    </mat-form-field>
+    @if (!id) {
+        <mat-form-field>
+            <mat-label>Contraseña</mat-label>
+            <input type="password" matInput formControlName="password">
+            <mat-error>Campo requerido</mat-error>
+        </mat-form-field>
+    }
     <mat-form-field>
         <mat-label>Telefono</mat-label>
         <input type="text" matInput formControlName="phone">
@@ -23,6 +25,4 @@
         <mat-error>Campo requerido</mat-error>
     </mat-form-field>
     <button type="submit" class="button-primary">Guardar</button>
-    @if (id) {
-    <button type="button" class="button-secundary" (click)="deleteUser()">Eliminar</button>}
 </form>

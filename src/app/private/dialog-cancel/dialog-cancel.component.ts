@@ -28,9 +28,9 @@ async updateStatus() {
 
     this.dialog.afterAllClosed.subscribe(
       await this._provider.request('PUT', 'order/updateStatus', {
-        "status": 4,
-        "idorder": this._data.idorder,
-        "users_idusers": this._localStorage.getItem('user').idusers
+        status: 4,
+        idorder: this._data.idorder,
+        users_idusers: this._localStorage.getItem('user').idusers
       })
     );
 

@@ -1,0 +1,545 @@
+// Paleta de colores - Tema Oscuro Consistente
+$bg-primary: #0a0e14;
+$bg-secondary: #151a24;
+$bg-card: #1a1f2e;
+$text-primary: #e4e6eb;
+$text-secondary: #9ca3af;
+$accent: #60a5fa;
+$accent-hover: #3b82f6;
+$border: #2d3748;
+$input-bg: #0f1419;
+$product-bg: #1a1f2e;
+$favorite: #ef4444;
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    background: $bg-primary !important;
+    color: $text-primary;
+
+    .food-container,
+    .wing-container,
+    .snacks-container,
+    .drinks-container {
+        justify-content: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+
+        .title {
+            width: 100%;
+            margin-bottom: 16px;
+            padding: 16px 0;
+            border-bottom: 2px solid rgba($accent, 0.3);
+
+            h2 {
+                color: $text-primary;
+                font-size: 28px;
+                font-weight: 700;
+                margin: 0 0 12px 0;
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            }
+
+            h3 {
+                color: lighten($text-secondary, 10%);
+                font-size: 15px;
+                font-weight: 400;
+                margin: 0;
+                line-height: 1.6;
+            }
+        }
+
+        .hamburger,
+        .wings,
+        .snacks,
+        .drink {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 280px;
+            width: 100%;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 380px;
+            text-align: center;
+            padding: 28px;
+            background: linear-gradient(145deg, $product-bg, $bg-secondary) !important;
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            border: 1px solid rgba($border, 0.8);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+
+            &:hover {
+                border-color: $accent;
+                box-shadow: 0 8px 16px rgba($accent, 0.2), 0 0 20px rgba($accent, 0.1);
+                transform: translateY(-4px);
+                background: linear-gradient(145deg, lighten($product-bg, 5%), lighten($bg-secondary, 5%)) !important;
+            }
+
+            img {
+                width: 96px;
+                height: 96px;
+                object-fit: contain;
+                filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+            }
+
+            h4 {
+                color: $text-primary;
+                font-size: 20px;
+                font-weight: 700;
+                margin: 0;
+                text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+            }
+
+            h5 {
+                color: lighten($text-secondary, 5%);
+                font-size: 15px;
+                font-weight: 400;
+                margin: 0;
+                line-height: 1.5;
+                opacity: 0.9;
+            }
+        }
+    }
+
+    ::ng-deep mat-form-field {
+        max-width: 160px;
+
+        .mdc-text-field--outlined {
+            height: 48px !important;
+            background: linear-gradient(145deg, $input-bg, $bg-secondary) !important;
+            border-radius: 10px;
+            border: 1px solid rgba($border, 0.6);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .mat-mdc-form-field-flex {
+            height: 48px !important;
+        }
+
+        .mdc-text-field--outlined .mat-mdc-form-field-infix,
+        .mdc-text-field--no-label .mat-mdc-form-field-infix {
+            padding-top: 12px !important;
+            padding-bottom: 12px !important;
+
+            input {
+                text-align: center;
+                color: $text-primary !important;
+                background-color: transparent !important;
+                font-size: 18px;
+                font-weight: 600;
+            }
+        }
+
+        .mdc-notched-outline__leading,
+        .mdc-notched-outline__notch,
+        .mdc-notched-outline__trailing {
+            border-color: rgba($border, 0.6) !important;
+        }
+
+        mat-icon {
+            color: lighten($text-secondary, 10%);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 24px;
+            width: 24px;
+            height: 24px;
+            padding: 6px;
+            border-radius: 4px;
+
+            &:hover {
+                color: $accent;
+                background-color: rgba($accent, 0.1);
+                transform: scale(1.2);
+            }
+
+            &:active {
+                transform: scale(0.95);
+            }
+        }
+    }
+
+    .button-primary {
+        margin-left: auto;
+        width: auto;
+        padding: 14px 32px;
+        border: none;
+        border-radius: 8px;
+        background-color: $accent;
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        box-shadow: 0 4px 6px rgba($accent, 0.3);
+
+        &:hover {
+            background-color: $accent-hover;
+            box-shadow: 0 6px 8px rgba($accent, 0.4);
+            transform: translateY(-1px);
+        }
+
+        &:active {
+            transform: translateY(0);
+        }
+    }
+
+    .nav {
+        max-width: 400px;
+        width: 100%;
+        padding: 20px;
+        background-color: $bg-card !important;
+        backdrop-filter: blur(10px);
+        border-left: 1px solid $border;
+        box-shadow: -4px 0 15px rgba(0, 0, 0, 0.3);
+        overflow-y: auto;
+
+        &::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        &::-webkit-scrollbar-track {
+            background: rgba($border, 0.2);
+            border-radius: 4px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: rgba($accent, 0.5);
+            border-radius: 4px;
+
+            &:hover {
+                background: rgba($accent, 0.7);
+            }
+        }
+    }
+
+    .exceptions-container,
+    .extras-container {
+        display: flex;
+        flex-direction: column;
+        row-gap: 8px;
+
+        span {
+            font-size: 12px;
+            text-align: center;
+            color: $text-secondary;
+        }
+    }
+
+    .exceptions,
+    .extras {
+        height: 48px;
+        width: 48px;
+        object-fit: contain;
+    }
+
+    ::ng-deep .mdc-checkbox {
+        display: none !important;
+    }
+
+    ::ng-deep .mat-mdc-checkbox {
+        padding: 10px 12px;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+        background-color: rgba($input-bg, 0.6);
+        border: 1px solid $border;
+
+        &:hover {
+            background-color: rgba($border, 0.3);
+            border-color: lighten($border, 10%);
+        }
+
+        .mdc-label {
+            color: $text-primary;
+            font-size: 14px;
+            font-weight: 500;
+        }
+    }
+
+    ::ng-deep .mat-mdc-checkbox-checked {
+        background-color: $accent !important;
+        border-color: $accent !important;
+        box-shadow: 0 2px 4px rgba($accent, 0.3);
+
+        .mdc-label {
+            color: #ffffff !important;
+        }
+    }
+
+    .ingredientsContainer {
+        background-color: rgba($bg-card, 0.8);
+        padding: 12px;
+        border-radius: 16px;
+        margin: 0 16px;
+        border: 1px solid $border;
+    }
+
+    ::ng-deep {
+        .mat-drawer-content,
+        .mat-sidenav-content {
+            margin-left: 0 !important;
+            background: $bg-primary !important;
+            color: $text-primary !important;
+        }
+
+        .mat-sidenav-container,
+        .mat-drawer-container {
+            background: $bg-primary !important;
+        }
+
+        .mat-drawer-backdrop,
+        .mat-sidenav-backdrop {
+            background: rgba(0, 0, 0, 0.6) !important;
+        }
+    }
+
+    .container-exceptions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+    }
+
+    &.float-container {
+        position: relative;
+        height: calc(100vh - 64px);
+        overflow-y: auto;
+        background: $bg-primary !important;
+
+        &::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        &::-webkit-scrollbar-track {
+            background: rgba($border, 0.2);
+            border-radius: 4px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: rgba($accent, 0.5);
+            border-radius: 4px;
+
+            &:hover {
+                background: rgba($accent, 0.7);
+            }
+        }
+    }
+
+    .float {
+        position: fixed;
+        bottom: 16px;
+        right: 16px;
+        display: flex;
+        justify-content: flex-end;
+        padding: 16px;
+        background: linear-gradient(to top, $bg-primary 60%, transparent);
+        border-radius: 12px;
+        z-index: 100;
+    }
+
+    ::ng-deep .count {
+        .mat-mdc-text-field-wrapper {
+            box-shadow: 0 0 0 2px $accent, 0 4px 12px rgba($accent, 0.4);
+            border: none;
+
+            .mdc-text-field--outlined {
+                border-color: $accent;
+                background: linear-gradient(145deg, rgba($accent, 0.15), rgba($accent, 0.05)) !important;
+            }
+        }
+    }
+
+    .comments {
+        padding: 0 0 16px 0;
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid $border;
+            border-radius: 8px;
+            background-color: $input-bg;
+            color: $text-primary;
+            font-size: 14px;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 80px;
+            outline: none;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+
+            &::placeholder {
+                color: rgba($text-secondary, 0.6);
+            }
+
+            &:focus {
+                border-color: $accent;
+                box-shadow: 0 0 0 3px rgba($accent, 0.1);
+            }
+        }
+    }
+}
+
+// Product Item Details (Sidenav)
+.product-item-details {
+    margin-bottom: 24px;
+
+    h2 {
+        font-size: 18px;
+        color: $text-primary;
+        border-bottom: 2px solid $accent;
+        padding-bottom: 8px;
+        margin-bottom: 16px;
+        font-weight: 600;
+    }
+
+    h3 {
+        font-size: 15px;
+        color: $accent;
+        margin-top: 16px;
+        margin-bottom: 12px;
+        font-weight: 600;
+    }
+
+    hr {
+        margin: 24px 0;
+        border: 0;
+        border-top: 1px dashed $border;
+    }
+}
+
+.ingredients-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+
+    mat-checkbox {
+        padding: 10px 12px;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+
+        &:hover {
+            background-color: rgba($border, 0.2);
+        }
+    }
+}
+
+// Controles y Favoritos
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    justify-content: center;
+    margin-top: auto;
+}
+
+.favorite-icon {
+    cursor: pointer;
+    color: rgba($text-secondary, 0.7);
+    transition: all 0.3s ease;
+    font-size: 24px;
+    user-select: none;
+
+    &:hover {
+        color: lighten($favorite, 10%);
+        transform: scale(1.2);
+    }
+}
+
+.favorite-active {
+    color: $favorite !important;
+    text-shadow: 0 0 12px rgba($favorite, 0.8);
+    animation: heartbeat 0.3s ease;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.fav-on {
+    color: $favorite;
+}
+
+.fav-off {
+    color: rgba($text-secondary, 0.6);
+}
+
+.header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+// Responsive
+@media (max-width: 1024px) {
+    .container {
+        .food-container,
+        .wing-container,
+        .snacks-container,
+        .drinks-container {
+            gap: 16px;
+        }
+
+        .nav {
+            max-width: 350px;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        .food-container,
+        .wing-container,
+        .snacks-container,
+        .drinks-container {
+            .hamburger,
+            .wings,
+            .snacks,
+            .drink {
+                max-width: 160px;
+                min-height: 240px;
+                padding: 16px;
+
+                img {
+                    width: 56px;
+                    height: 56px;
+                }
+
+                h4 {
+                    font-size: 15px;
+                }
+
+                h5 {
+                    font-size: 12px;
+                }
+            }
+        }
+
+        .float {
+            right: 8px;
+            bottom: 8px;
+            padding: 12px;
+
+            .button-primary {
+                padding: 12px 24px;
+                font-size: 14px;
+            }
+        }
+
+        .nav {
+            max-width: 100%;
+            width: 100% !important;
+        }
+
+        ::ng-deep {
+            .mat-sidenav-content,
+            .mat-drawer-content {
+                padding: 16px !important;
+            }
+        }
+    }
+}

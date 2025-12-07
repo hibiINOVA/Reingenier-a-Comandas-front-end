@@ -1,0 +1,137 @@
+// Paleta de colores - Tema Oscuro
+$bg-primary: #0a0e14;
+$bg-secondary: #151a24;
+$bg-card: #1a1f2e;
+$text-primary: #e4e6eb;
+$text-secondary: #9ca3af;
+$accent: #60a5fa;
+$accent-hover: #3b82f6;
+$border: #2d3748;
+$secondary: #6b7280;
+$secondary-hover: #4b5563;
+
+// Estilos del Dialog
+::ng-deep {
+    .mat-mdc-dialog-container {
+        background: $bg-card !important;
+        color: $text-primary !important;
+        border-radius: 12px !important;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5) !important;
+        border: 1px solid $border !important;
+    }
+
+    .mat-mdc-dialog-surface {
+        background: $bg-card !important;
+        color: $text-primary !important;
+    }
+}
+
+h2[mat-dialog-title] {
+    color: $text-primary;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 16px 0;
+    padding-bottom: 12px;
+    border-bottom: 2px solid rgba($accent, 0.3);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+mat-dialog-content {
+    color: lighten($text-secondary, 10%);
+    font-size: 16px;
+    line-height: 1.6;
+    padding: 16px 0 !important;
+    margin: 0 !important;
+}
+
+mat-dialog-actions {
+    padding: 16px 0 0 0 !important;
+    margin: 0 !important;
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+.button-primary {
+    padding: 12px 28px;
+    border: none;
+    border-radius: 8px;
+    background-color: $accent;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 6px rgba($accent, 0.3);
+
+    &:hover {
+        background-color: $accent-hover;
+        box-shadow: 0 6px 8px rgba($accent, 0.4);
+        transform: translateY(-1px);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+
+    &:focus {
+        outline: 2px solid rgba($accent, 0.5);
+        outline-offset: 2px;
+    }
+}
+
+.button-secundary {
+    padding: 12px 28px;
+    border: 1px solid $border;
+    border-radius: 8px;
+    background-color: rgba($secondary, 0.2);
+    color: $text-primary;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+        background-color: rgba($secondary, 0.3);
+        border-color: lighten($border, 10%);
+        transform: translateY(-1px);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+
+    &:focus {
+        outline: 2px solid rgba($secondary, 0.5);
+        outline-offset: 2px;
+    }
+}
+
+.flex {
+    display: flex;
+}
+
+.gap-x-2 {
+    gap: 12px;
+}
+
+// Animación de entrada
+@keyframes dialogFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+::ng-deep .mat-mdc-dialog-container {
+    animation: dialogFadeIn 0.2s ease-out;
+}
+
+// Backdrop oscuro
+::ng-deep .cdk-overlay-backdrop {
+    background: rgba(0, 0, 0, 0.7) !important;
+}

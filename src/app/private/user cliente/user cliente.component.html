@@ -1,0 +1,51 @@
+<div class="form-container">
+    <h1>{{ id ? 'Editar Usuario' : 'Nuevo Usuario' }}</h1>
+    <form [formGroup]="formulario" (ngSubmit)="save()">
+        <div class="field">
+            <label>Nombre</label>
+            <input type="text" formControlName="name" placeholder="Escribe el nombre">
+            <span class="error" *ngIf="formulario.get('name')?.invalid && formulario.get('name')?.touched">
+                Campo requerido
+            </span>
+        </div>
+
+        @if (!id) {
+        <div class="field">
+            <label>Contraseña</label>
+            <input type="password" formControlName="password" placeholder="Mínimo 4 caracteres">
+            <span class="error" *ngIf="formulario.get('password')?.invalid && formulario.get('password')?.touched">
+                Campo requerido
+            </span>
+        </div>
+        }
+
+        <div class="field">
+            <label>Teléfono</label>
+            <input type="text" formControlName="phone" placeholder="10 dígitos">
+            <span class="error" *ngIf="formulario.get('phone')?.invalid && formulario.get('phone')?.touched">
+                Campo requerido
+            </span>
+        </div>
+
+        @if (!id) {
+        <div class="field">
+            <label>Rol</label>
+            <select formControlName="rol">
+                <option value="" disabled selected>Selecciona un rol</option>
+                @for (rol of roles; track $index) {
+                <option [value]="rol.value">{{rol.name}}</option>
+                }
+            </select>
+            <span class="error" *ngIf="formulario.get('rol')?.invalid && formulario.get('rol')?.touched">
+                Campo requerido
+            </span>
+        </div>
+        }
+
+        <div class="button-group">
+            <button type="submit" class="button-primary" [disabled]="formulario.invalid">
+                {{ id ? 'Actualizar' : 'Guardar' }}
+            </button>
+        </div>
+    </form>
+</div>

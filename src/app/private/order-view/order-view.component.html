@@ -9,9 +9,11 @@
                 <input matInput type="text" formControlName="client">
             </mat-form-field>
             <mat-radio-group (change)="selected($event)" class="unselect">
-                <mat-radio-button [value]="1">
-                    Comer aquí
-                </mat-radio-button>
+                @if(!idCliente){
+                    <mat-radio-button [value]="1">
+                        Comer aquí
+                    </mat-radio-button>
+                }
                 <mat-radio-button [value]="0">
                     Para llevar
                 </mat-radio-button>
@@ -26,9 +28,11 @@
                     <div class="order-type-container">
                         <form action="" [formGroupName]="$index">
                             <mat-radio-group formControlName="order_type" >
-                                <mat-radio-button [value]="1">
-                                    Comer aquí
-                                </mat-radio-button>
+                                @if(!idCliente){
+                                    <mat-radio-button [value]="1">
+                                        Comer aquí
+                                    </mat-radio-button>
+                                }
                                 <mat-radio-button [value]="0">
                                     Para llevar
                                 </mat-radio-button>

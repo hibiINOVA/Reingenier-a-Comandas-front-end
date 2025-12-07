@@ -47,18 +47,18 @@ export class SignInComponent {
       
   
       switch (rol) {
-        case 0:
+        case 1:
           this._router.navigate(['private/menu']);
           break;
-        case 1:
+        case 2:
           this._router.navigate(['private/orders-view']);
           break;
-        case 2:
+        case 3:
           this._router.navigate(['private/chef-order-view']);
           this.actualOrder();
           break;
-        case 3:
-          this._router.navigate(['private/menu']);
+        case 4:
+          this._router.navigate(['private/orders-view-cliente', this.req.idusers]);
           break;
       }
     }
@@ -70,5 +70,9 @@ export class SignInComponent {
     if (orderExist) {
       this.dialog.open(OrderDetailComponent, { data: { idorder: orderExist } });
     }
+  }
+
+  irSignUp() {
+    this._router.navigate(['auth/sign-up']);
   }
 }

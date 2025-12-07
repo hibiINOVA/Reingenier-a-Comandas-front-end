@@ -1,0 +1,213 @@
+<form [formGroup]="_order.formOrder" class="container float-container">
+    <mat-sidenav-container hasBackdrop="false">
+        
+        <mat-sidenav #barraComentarios position="end" mode="push" class="nav">
+            <div [formGroup]="_order.formOrder">
+                <div formArrayName="order_details">
+                    @for (productFormGroup of orderDetailsArray().controls; track productFormGroup; let productindex = $index) {
+                    
+                    @if (filterByProduct(productFormGroup.value.products_idproducts); as productData) {
+                        <div class="product-item-details">
+                            <h2>{{ productData.name }} - Cantidad: {{ productFormGroup.value.amount }}</h2>
+
+                            @if (getIncludedIngredients(productData.ingredients); as includedIngredients) {
+                                @if (includedIngredients.length > 0) {
+                                    <h3>Quitar Ingredientes (Incluidos en el Precio)</h3>
+                                    <div class="ingredients-list">
+                                        @for (ingredient of includedIngredients; track $index) {
+                                            <mat-checkbox
+                                                [checked]="ingredientsSelected(productindex, 0, ingredient.name)"
+                                                (change)="addIngredient(
+                                                    productData.idproducts,
+                                                    ingredient.idingredients,
+                                                    0, 
+                                                    $event.checked,
+                                                    productFormGroup.value.amount,
+                                                    ingredient.name,
+                                                    0 
+                                                )"
+                                            >
+                                                {{ ingredient.name }}
+                                            </mat-checkbox>
+                                        }
+                                    </div>
+                                }
+                            }
+
+                            @if (getExtraIngredients(productData.ingredients); as extraIngredients) {
+                                @if (extraIngredients.length > 0) {
+                                    <h3 style="margin-top: 15px;">Añadir Extras (Costo Adicional)</h3>
+                                    <div class="ingredients-list">
+                                        @for (ingredient of extraIngredients; track $index) {
+                                            <mat-checkbox
+                                                [checked]="ingredientsSelected(productindex, 1, ingredient.name)"
+                                                (change)="addIngredient(
+                                                    productData.idproducts,
+                                                    ingredient.idingredients,
+                                                    1, 
+                                                    $event.checked,
+                                                    productFormGroup.value.amount,
+                                                    ingredient.name,
+                                                    ingredient.cost
+                                                )"
+                                            >
+                                                {{ ingredient.name }} (+{{ ingredient.cost | currency:'MXN':'symbol':'1.2-2' }})
+                                            </mat-checkbox>
+                                        }
+                                    </div>
+                                }
+                            }
+                            
+                            <div class="comments" [formGroupName]="productindex">
+                                <textarea rows="5" placeholder="Comentarios especiales para este producto" formControlName="comments"></textarea>
+                            </div>
+                        </div>
+                        <hr> 
+                    }
+                    }
+                </div>
+            </div>
+        </mat-sidenav>
+        
+        <mat-sidenav-content [ngStyle]="{padding: '2% 5%'}">
+            <div>
+                <div class="food-container">
+                    <div class="title">
+                        <h2>Hamburguesas Clásicas</h2>
+                        <h3>Todas las hamburguesas contienen jamon, queso, tocino, jitomate...</h3>
+                        <h3>Acompañado de papas a la francesa</h3>
+                    </div>
+                    @for (product of filterFavoriteByCategory('cat-001'); track $index) {
+                        <div class="hamburger">
+                            <img src="../../../assets/Hamburguesa.png">
+                            <h4>{{product.name}}</h4>
+                            <h5>{{product.description}}</h5>
+                            
+                            <div class="controls">
+                                @if (id) {
+                                    <mat-icon 
+                                        (click)="toggleFavorite(product.idproducts)" 
+                                        [ngClass]="{'favorite-active': isFavorite(product.idproducts)}"
+                                        class="favorite-icon"
+                                    >
+                                        {{ isFavorite(product.idproducts) ? 'favorite' : 'favorite_border' }}
+                                    </mat-icon>
+                                }
+                                <mat-form-field appearance="outline" [ngClass]="amount(product.idproducts)>0?'count':''">
+                                    <mat-icon (click)="removeProduct(product.idproducts)" matPrefix>remove</mat-icon>
+                                    <input type="number" matInput [value]="amount(product.idproducts)">
+                                    <mat-icon
+                                        (click)="addProduct(product.idproducts,product.price, product.name, product.name_category)"
+                                        matSuffix>add</mat-icon>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                    }
+
+                    <div class="title" style="margin-top: 20px;">
+                        <h2>Hamburguesas Premium</h2>
+                    </div>
+                    @for (product of filterFavoriteByCategory('cat-002'); track $index) {
+                        <div class="hamburger">
+                            <img src="../../../assets/Hamburguesa.png"> <h4>{{product.name}}</h4>
+                            <h5>{{product.description}}</h5>
+                            
+                            <div class="controls">
+                                @if (id) {
+                                    <mat-icon 
+                                        (click)="toggleFavorite(product.idproducts)" 
+                                        [ngClass]="{'favorite-active': isFavorite(product.idproducts)}"
+                                        class="favorite-icon"
+                                    >
+                                        {{ isFavorite(product.idproducts) ? 'favorite' : 'favorite_border' }}
+                                    </mat-icon>
+                                }
+                                <mat-form-field appearance="outline" [ngClass]="amount(product.idproducts)>0?'count':''">
+                                    <mat-icon (click)="removeProduct(product.idproducts)" matPrefix>remove</mat-icon>
+                                    <input type="number" matInput [value]="amount(product.idproducts)">
+                                    <mat-icon
+                                        (click)="addProduct(product.idproducts,product.price, product.name, product.name_category)"
+                                        matSuffix>add</mat-icon>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="snacks-container">
+                <div class="title">
+                    <h2>Acompañamientos / Snacks</h2>
+                </div>
+                @for (product of filterFavoriteByCategory('cat-004'); track $index) {
+                    <div class="snacks">
+                        <img [src]="getImage(product.name)" #img (error)="img.src='assets/Snack.png'">
+                        <h4>{{product.name}}</h4>
+                        <h5>{{product.description}}</h5>
+                        
+                        <div class="controls">
+                            @if (id) {
+                                <mat-icon 
+                                    (click)="toggleFavorite(product.idproducts)" 
+                                    [ngClass]="{'favorite-active': isFavorite(product.idproducts)}"
+                                    class="favorite-icon"
+                                >
+                                    {{ isFavorite(product.idproducts) ? 'favorite' : 'favorite_border' }}
+                                </mat-icon>
+                            }
+                            <mat-form-field appearance="outline">
+                                <mat-icon (click)="removeProduct(product.idproducts)" matPrefix>remove</mat-icon>
+                                <input type="number" matInput [value]="amount(product.idproducts)">
+                                <mat-icon
+                                    (click)="addProduct(product.idproducts,product.price, product.name, product.name_category)"
+                                    matSuffix>add</mat-icon>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="snacks-container">
+                <div class="title">
+                    <h2>Bebidas</h2>
+                </div>
+                @for (product of filterFavoriteByCategory('cat-003'); track $index) {
+                    <div class="snacks">
+                        <img [src]="getImage(product.name)" #img (error)="img.src='assets/Snack.png'">
+                        <h4>{{product.name}}</h4>
+                        <h5>{{product.description}}</h5>
+                        
+                        <div class="controls">
+                            @if (id) {
+                                <mat-icon 
+                                    (click)="toggleFavorite(product.idproducts)" 
+                                    [ngClass]="{'favorite-active': isFavorite(product.idproducts)}"
+                                    class="favorite-icon"
+                                >
+                                    {{ isFavorite(product.idproducts) ? 'favorite' : 'favorite_border' }}
+                                </mat-icon>
+                            }
+                            <mat-form-field appearance="outline">
+                                <mat-icon (click)="removeProduct(product.idproducts)" matPrefix>remove</mat-icon>
+                                <input type="number" matInput [value]="amount(product.idproducts)">
+                                <mat-icon
+                                    (click)="addProduct(product.idproducts,product.price, product.name, product.name_category)"
+                                    matSuffix>add</mat-icon>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                }
+            </div>
+
+        </mat-sidenav-content>
+
+    </mat-sidenav-container>
+    
+    @if (id) {
+        <div class="float"><button class="button-primary" [routerLink]="['/private/order-view-cliente', id]"
+            routerLinkActive="router-link-active">Siguiente</button></div>
+    } @else {
+        <div class="float"><button class="button-primary" [routerLink]="['/private/order-view']"
+            routerLinkActive="router-link-active">Siguiente</button></div>
+    }
+</form>

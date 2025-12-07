@@ -1,0 +1,206 @@
+// Paleta de colores - Consistente con el tema
+$bg-primary: #0f1419;
+$bg-secondary: #1a1f2e;
+$bg-card: rgba(#1a1f2e, 0.8);
+$text-primary: #e4e6eb;
+$text-secondary: #9ca3af;
+$accent: #60a5fa;
+$accent-hover: #3b82f6;
+$border: #2d3748;
+$product-bg: rgba(#2d3748, 0.4);
+
+// Estilos del diálogo
+::ng-deep {
+  .mat-mdc-dialog-container {
+    background-color: $bg-card !important;
+    backdrop-filter: blur(10px);
+    border: 1px solid $border;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5) !important;
+    border-radius: 16px !important;
+    color: $text-primary;
+  }
+
+  .mat-mdc-dialog-surface {
+    background-color: transparent !important;
+  }
+
+  // Título del diálogo
+  .mat-mdc-dialog-title,
+  h2[mat-dialog-title] {
+    color: $text-primary !important;
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0 0 16px 0 !important;
+    padding: 24px 24px 0 24px !important;
+    letter-spacing: -0.3px;
+  }
+
+  // Contenido del diálogo
+  .mat-mdc-dialog-content,
+  mat-dialog-content {
+    color: $text-primary !important;
+    padding: 20px 24px !important;
+    max-height: 70vh;
+    overflow-y: auto;
+
+    // Custom scrollbar
+    &::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: rgba($border, 0.2);
+      border-radius: 4px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: rgba($accent, 0.5);
+      border-radius: 4px;
+
+      &:hover {
+        background: rgba($accent, 0.7);
+      }
+    }
+
+    h3 {
+      color: $accent;
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 20px 0;
+    }
+
+    h4 {
+      color: $text-primary;
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0 0 8px 0;
+    }
+
+    h5 {
+      color: $text-secondary;
+      font-size: 14px;
+      font-weight: 500;
+      margin: 0 0 4px 0;
+      padding-left: 16px;
+      position: relative;
+
+      &::before {
+        content: "•";
+        position: absolute;
+        left: 4px;
+        color: $accent;
+      }
+    }
+  }
+
+  // Acciones del diálogo
+  .mat-mdc-dialog-actions,
+  mat-dialog-actions {
+    padding: 16px 24px 24px 24px !important;
+    margin: 0 !important;
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+  }
+}
+
+.order-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  .order {
+    background-color: $product-bg;
+    backdrop-filter: blur(10px);
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid $border;
+    transition: all 0.2s ease;
+
+    &:hover {
+      border-color: lighten($border, 10%);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    }
+  }
+}
+
+// Botones
+.button-primary {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  background-color: $accent;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 6px rgba($accent, 0.3);
+
+  &:hover {
+    background-color: $accent-hover;
+    box-shadow: 0 6px 8px rgba($accent, 0.4);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:focus {
+    outline: 2px solid $accent;
+    outline-offset: 2px;
+  }
+}
+
+// Utility classes
+.flex {
+  display: flex;
+}
+
+.gap-x-2 {
+  gap: 8px;
+}
+
+// Responsive
+@media (max-width: 600px) {
+  ::ng-deep {
+    .mat-mdc-dialog-container {
+      max-width: 95vw !important;
+      margin: 16px;
+    }
+
+    .mat-mdc-dialog-title,
+    h2[mat-dialog-title] {
+      font-size: 20px;
+      padding: 20px 20px 0 20px !important;
+    }
+
+    .mat-mdc-dialog-content,
+    mat-dialog-content {
+      padding: 16px 20px !important;
+
+      h3 {
+        font-size: 16px;
+      }
+
+      h4 {
+        font-size: 15px;
+      }
+
+      h5 {
+        font-size: 13px;
+      }
+    }
+
+    .mat-mdc-dialog-actions,
+    mat-dialog-actions {
+      padding: 12px 20px 20px 20px !important;
+      flex-direction: column;
+
+      button {
+        width: 100%;
+      }
+    }
+  }
+}
